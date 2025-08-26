@@ -1,0 +1,39 @@
+{%extends 'base.html'%}
+
+{% load static %}
+{%block title %} update trainee {%endblock%}
+{%block content%}
+
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h1>update trainee</h1>
+    <label for="trname">trainee Name:</label>
+    <input type="text" id="trname" name="trname" value="{{trainee.name}}"><br>
+    <br>
+    <label for="tremail">trainee Email:</label>
+    <input type="text" id="tremail" value="{{trainee.email}}" name="tremail"><br>
+    <br>
+    <label for="trtrack">Tracks</label>
+    <select id="trtrack" name="trtrack">
+        {% for track in tracks%}
+        {% if track.id == trainee.trackid.id%}
+        <option value="{{track.id}}" selected>{{track.name}}</option>
+        {% else %}
+        <option value="{{track.id}}">{{track.name}}</option>
+        {% endif %}
+        {%endfor%}
+
+    </select><br>
+    {%if trainee.image%}
+    <label for="">current image</label>
+    <img src="{{trainee.image.url}}"> <br>
+    <br>{%endif%}
+
+    <label for="trimage">trainee image:</label>
+    <input type="file" id="trimage" name="trimage"><br>
+    <br>
+    <br>
+    <input type="submit" value="update trainee">
+</form>
+{%endblock%}
